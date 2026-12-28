@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>2027 Future Self Time Capsule | Hiren Rajvir</title>
+<style>
+:root{--night:#0D0620;--purple:#2E0F5A;--gold:#D4AF37;--ivory:#F7F0DC;--mute:#C9BBE0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ivory);font:17px/1.7 "Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",system-ui,sans-serif}
+main,header,footer{max-width:640px;margin:0 auto;padding:0 20px}
+header{text-align:center;padding-top:32px}
+.capsule{width:86px;height:150px;margin:0 auto 18px;border:2px solid var(--gold);border-radius:43px;position:relative;overflow:hidden;background:var(--purple);box-shadow:0 0 50px rgba(212,175,55,.35)}
+.capsule svg{position:absolute;inset:0;width:100%;height:100%}
+.capsule path{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:420;animation:draw 3s ease-out both}
+@keyframes draw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.capsule path{animation:none}}
+h1{font:600 clamp(26px,7vw,38px)/1.25 Georgia,"Noto Serif Devanagari",serif;margin:0 0 8px;color:var(--gold)}
+h2{font-size:21px;color:var(--gold);margin:32px 0 8px}
+p{margin:8px 0}.mute{color:var(--mute);font-size:15px}
+label{display:block;margin:24px 0 6px;font-weight:600}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ivory);background:#1A0B38;border:1px solid #6B4C9A;border-radius:10px;padding:12px 14px}
+textarea{min-height:104px;resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.count{font-size:13px;color:var(--mute);text-align:right;margin:2px 0 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
+.check input{width:22px;height:22px;margin-top:3px;accent-color:var(--gold);flex:none}
+button{font:inherit;font-weight:600;width:100%;min-height:52px;border-radius:30px;border:1px solid var(--gold);background:transparent;color:var(--ivory);padding:10px 18px;margin-top:12px;cursor:pointer}
+button.main{background:var(--gold);color:var(--night)}
+#msg{min-height:1.7em;color:var(--gold);text-align:center}
+#result{display:none}
+#preview{width:100%;height:auto;border-radius:6px;display:block}
+.privacy{border-top:1px solid #4A2D78;margin-top:36px;padding-top:8px;font-size:15px}
+footer{text-align:center;padding-top:24px;padding-bottom:40px}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff;margin:0;padding:0}
+  body>*{display:none!important}
+  body>#printArea{display:block!important}
+  #printArea img{display:block;width:100%;max-height:296mm;object-fit:contain}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="capsule" aria-hidden="true"><svg viewBox="0 0 86 150"><path d="M43 8C10 30 76 48 43 70S12 108 43 118s22 18 0 26"/></svg></div>
+  <h1>2027 Future Self Time Capsule</h1>
+  <p>आज जो महसूस हो रहा है, उसे दिसंबर 2027 के अपने लिए लिख दीजिए।</p>
+  <p class="mute">मुफ़्त है। लॉगिन नहीं। आपके शब्द इस पेज से कहीं भेजे नहीं जाते।</p>
+</header>
+
+<main>
+<noscript><p>इस पेज को चलाने के लिए JavaScript चालू कीजिए।</p></noscript>
+<div id="writer">
+  <label for="name">आपका नाम (चाहें तो)</label>
+  <input type="text" id="name" maxlength="40" autocomplete="off">
+
+  <label for="dream">2027 का आपका सबसे बड़ा सपना</label>
+  <textarea id="dream" maxlength="300" data-count></textarea>
+
+  <label for="identity">जो इंसान आपको बनना है</label>
+  <textarea id="identity" maxlength="300" data-count placeholder="जैसे: अपने छोटे वादे निभाने वाला इंसान"></textarea>
+
+  <label for="promise">ख़ुद से एक वादा</label>
+  <textarea id="promise" maxlength="200" data-count></textarea>
+
+  <label for="message">दिसंबर 2027 के अपने नाम संदेश</label>
+  <textarea id="message" maxlength="800" data-count placeholder="प्रिय भविष्य के मैं, ..."></textarea>
+
+  <label class="check"><input type="checkbox" id="keep">
+    <span>इस डिवाइस पर ड्राफ़्ट याद रखें। साझा फ़ोन या कंप्यूटर पर इसे बंद रखें।</span></label>
+
+  <button class="main" id="seal" type="button">मेरा कैप्सूल सील करें</button>
+  <button id="clear" type="button">सब मिटाएँ</button>
+</div>
+<p id="msg" role="status" aria-live="polite"></p>
+
+<section id="result">
+  <h2>आपका कैप्सूल तैयार है</h2>
+  <p>इसे अभी save कीजिए। पेज बंद होने पर यह यहाँ से हट सकता है।</p>
+  <img id="preview" alt="आपके लिखे टाइम कैप्सूल का पूर्वावलोकन">
+  <button class="main" id="pdf" type="button">PDF डाउनलोड करें</button>
+  <button id="png" type="button">फ़ोटो (PNG) डाउनलोड करें</button>
+  <button id="txt" type="button">टेक्स्ट फ़ाइल डाउनलोड करें</button>
+  <button id="print" type="button">प्रिंट करें</button>
+  <button id="ics" type="button">31 दिसंबर 2027 का reminder जोड़ें</button>
+  <button id="edit" type="button">बदलाव करें</button>
+  <p class="mute">डाउनलोड न हो, तो यह लिंक YouTube के अंदर वाले browser के बजाय Chrome या Safari में खोलिए।</p>
+</section>
+
+<section class="privacy">
+  <h2>आपकी निजता</h2>
+  <p>आपके लिखे शब्द आपके browser में ही रहते हैं। इस पेज में कोई analytics, विज्ञापन या डेटा भेजने वाला code नहीं है।</p>
+  <p>ड्राफ़्ट तभी याद रखा जाता है, जब आप ऊपर वाला बॉक्स चुनें। “सब मिटाएँ” उसे भी हटा देता है। डाउनलोड की हुई फ़ाइलें आपके डिवाइस पर रहती हैं।</p>
+  <p>पेज जिस सेवा पर रखा गया है, वह सामान्य तकनीकी जानकारी, जैसे IP address, दर्ज कर सकती है। पासवर्ड, बैंक या स्वास्थ्य जैसी संवेदनशील जानकारी यहाँ न लिखें।</p>
+</section>
+</main>
+
+<footer class="mute">
+  <p>Hiren Rajvir – Personal Brand &amp; Digital Learning</p>
+  <p>यह आत्म-चिंतन का साधन है, किसी परिणाम की गारंटी नहीं।</p>
+</footer>
+<div id="printArea"><img id="printImg" alt=""></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="capsule2027", ids=["name","dream","identity","promise","message"];
+var titles={dream:"मेरा सबसे बड़ा सपना",identity:"जो इंसान मुझे बनना है",promise:"ख़ुद से मेरा वादा",message:"दिसंबर 2027 के अपने नाम"};
+var $=function(i){return document.getElementById(i)};
+var canvas=null, sealedOn="";
+function data(){var d={};ids.forEach(function(i){d[i]=$(i).value.trim()});return d}
+function say(t){$("msg").textContent=t}
+function counts(){document.querySelectorAll("[data-count]").forEach(function(t){
+  var c=t.nextElementSibling;
+  if(!c||c.className!=="count"){c=document.createElement("p");c.className="count";t.after(c)}
+  c.textContent=t.value.length+" / "+t.maxLength})}
+function store(){try{
+  if($("keep").checked){var d={};ids.forEach(function(i){d[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(d))}
+  else localStorage.removeItem(KEY);
+}catch(e){if($("keep").checked)say("इस browser में ड्राफ़्ट save नहीं हो पा रहा।")}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d){ids.forEach(function(i){$(i).value=d[i]||""});$("keep").checked=true}}catch(e){}}
+
+function graphemes(s){
+  if(window.Intl&&Intl.Segmenter)return Array.from(new Intl.Segmenter("hi").segment(s),function(x){return x.segment});
+  return s.match(/.[\u0900-\u0903\u093a-\u094f\u0951-\u0957\u0962\u0963]*/gu)||[];
+}
+function wrap(ctx,text,width){
+  var out=[];
+  text.split("\n").forEach(function(par){
+    var line="";
+    par.split(/\s+/).forEach(function(word){
+      var t=line?line+" "+word:word;
+      if(ctx.measureText(t).width<=width){line=t;return}
+      if(line){out.push(line);line=""}
+      graphemes(word).forEach(function(g){
+        if(ctx.measureText(line+g).width>width){out.push(line);line=g}else line+=g;
+      });
+    });
+    out.push(line);
+  });
+  return out;
+}
+var FONT='"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",sans-serif';
+function draw(){
+  var d=data(), W=1240, H=1754, c=document.createElement("canvas");
+  c.width=W;c.height=H;var x=c.getContext("2d");
+  x.fillStyle="#FBF6E8";x.fillRect(0,0,W,H);
+  x.strokeStyle="#B8942A";x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);
+  x.lineWidth=2;x.strokeRect(58,58,W-116,H-116);
+  x.textAlign="center";x.fillStyle="#2E0F5A";
+  x.font="600 56px Georgia,serif";x.fillText("2027 Future Self Time Capsule",W/2,162);
+  x.font="28px "+FONT;x.fillStyle="#5B4880";
+  x.fillText((d.name?d.name+"  |  ":"")+"सील करने की तारीख़: "+sealedOn,W/2,222);
+  x.strokeStyle="#B8942A";x.lineWidth=3;x.beginPath();x.moveTo(380,258);
+  x.bezierCurveTo(520,228,720,288,860,258);x.stroke();
+
+  var keys=Object.keys(titles).filter(function(k){return d[k]});
+  var size=34, blocks, total, room=1340;
+  do{
+    total=0;x.font=size+"px "+FONT;
+    blocks=keys.map(function(k){var l=wrap(x,d[k],W-240);total+=l.length*size*1.55+size*2.9;return{k:k,l:l}});
+    if(total<=room)break;size--;
+  }while(size>12);
+  var lh=size*1.55, scale=Math.min(1,room/total), y=330;
+  x.save();x.translate(W/2*(1-scale),y*(1-scale));x.scale(scale,scale);
+  x.textAlign="left";
+  blocks.forEach(function(b){
+    x.fillStyle="#8A6A0F";x.font="700 "+(size+2)+"px "+FONT;x.fillText(titles[b.k],120,y);y+=lh*1.15;
+    x.fillStyle="#1D0B3A";x.font=size+"px "+FONT;
+    b.l.forEach(function(line){x.fillText(line,120,y);y+=lh});
+    y+=size*1.1;
+  });
+  x.restore();
+  x.textAlign="center";x.fillStyle="#2E0F5A";x.font="600 30px "+FONT;
+  x.fillText("31 दिसंबर 2027 को खोलें",W/2,1638);
+  x.font="24px "+FONT;x.fillStyle="#5B4880";
+  x.fillText("Hiren Rajvir – Personal Brand & Digital Learning",W/2,1678);
+  return c;
+}
+function save(blob,name){
+  var u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u)},30000);
+  say(name+" डाउनलोड शुरू हुआ। Downloads folder में देखिए।");
+}
+function bytes(url){var s=atob(url.split(",")[1]),a=new Uint8Array(s.length),i;for(i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+function makePdf(c){
+  var img=bytes(c.toDataURL("image/jpeg",0.93)),enc=new TextEncoder(),parts=[],len=0,off=[];
+  function add(p){if(typeof p==="string")p=enc.encode(p);parts.push(p);len+=p.length}
+  function obj(n,body){off[n]=len;add(n+" 0 obj\n");body();add("\nendobj\n")}
+  var content="q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+  add("%PDF-1.4\n");
+  obj(1,function(){add("<</Type/Catalog/Pages 2 0 R>>")});
+  obj(2,function(){add("<</Type/Pages/Kids[3 0 R]/Count 1>>")});
+  obj(3,function(){add("<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>")});
+  obj(4,function(){add("<</Type/XObject/Subtype/Image/Width "+c.width+"/Height "+c.height+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length "+img.length+">>\nstream\n");add(img);add("\nendstream")});
+  obj(5,function(){add("<</Length "+content.length+">>\nstream\n"+content+"\nendstream")});
+  var start=len,i;add("xref\n0 6\n0000000000 65535 f \n");
+  for(i=1;i<=5;i++)add(String(off[i]).padStart(10,"0")+" 00000 n \n");
+  add("trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n"+start+"\n%%EOF");
+  return new Blob(parts,{type:"application/pdf"});
+}
+function asText(){var d=data(),t="2027 Future Self Time Capsule\nसील करने की तारीख़: "+sealedOn+"\n";
+  if(d.name)t+="नाम: "+d.name+"\n";
+  Object.keys(titles).forEach(function(k){if(d[k])t+="\n"+titles[k]+"\n"+d[k]+"\n"});
+  return t+"\n31 दिसंबर 2027 को खोलें\n"}
+function reminder(){
+  var link=/^https?:$/.test(location.protocol)?" "+location.origin+location.pathname:"";
+  var stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Hiren Rajvir//Time Capsule//HI","BEGIN:VEVENT",
+  "UID:capsule-"+Date.now()+"@timecapsule","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:20271231","DTEND;VALUE=DATE:20280101",
+  "SUMMARY:अपना 2027 Time Capsule खोलें","DESCRIPTION:अपनी save की हुई फ़ाइल खोलिए।"+link,
+  "BEGIN:VALARM","TRIGGER:PT9H","ACTION:DISPLAY","DESCRIPTION:Time Capsule","END:VALARM",
+  "END:VEVENT","END:VCALENDAR",""].join("\r\n");
+}
+
+$("writer").addEventListener("input",function(){counts();store()});
+$("keep").addEventListener("change",store);
+$("seal").onclick=function(){
+  var d=data();
+  if(!(d.dream||d.identity||d.promise||d.message)){say("कम से कम एक बात लिखिए: सपना, पहचान, वादा या संदेश।");$("dream").focus();return}
+  sealedOn=new Date().toLocaleDateString("hi-IN",{day:"numeric",month:"long",year:"numeric"});
+  var go=function(){
+    canvas=draw();var u=canvas.toDataURL("image/png");$("preview").src=u;$("printImg").src=u;
+    $("writer").style.display="none";$("result").style.display="block";say("कैप्सूल सील हो गया।");
+    $("result").scrollIntoView();
+  };
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(go);
+};
+$("edit").onclick=function(){canvas=null;$("printImg").removeAttribute("src");$("result").style.display="none";$("writer").style.display="block";say("");$("writer").scrollIntoView()};
+$("pdf").onclick=function(){save(makePdf(canvas),"Time-Capsule-2027.pdf")};
+$("png").onclick=function(){save(new Blob([bytes(canvas.toDataURL("image/png"))],{type:"image/png"}),"Time-Capsule-2027.png")};
+$("txt").onclick=function(){save(new Blob(["\ufeff"+asText()],{type:"text/plain;charset=utf-8"}),"Time-Capsule-2027.txt")};
+$("ics").onclick=function(){save(new Blob([reminder()],{type:"text/calendar;charset=utf-8"}),"Open-Time-Capsule.ics")};
+$("print").onclick=function(){window.print()};
+var armed=null;
+$("clear").onclick=function(){
+  var b=$("clear");
+  if(!armed){b.textContent="पक्का? मिटाने के लिए फिर दबाइए";armed=setTimeout(function(){armed=null;b.textContent="सब मिटाएँ"},4000);return}
+  clearTimeout(armed);armed=null;b.textContent="सब मिटाएँ";
+  ids.forEach(function(i){$(i).value=""});$("keep").checked=false;store();counts();say("सब मिटा दिया गया।");
+};
+load();counts();
+})();
+</script>
+</body>
+</html>
