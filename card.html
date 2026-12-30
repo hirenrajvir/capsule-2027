@@ -50,6 +50,7 @@ img{width:100%;height:auto;display:block;margin-top:20px;border-radius:8px}
     <p>Guided Meditation • Self Transformation • Personal Growth</p>
     <p>HR | Creator</p>
     <p><a href="https://youtube.com/@mindreprograming5" target="_blank" rel="noopener noreferrer">https://youtube.com/@mindreprograming5</a></p>
+    <p>2027 Declaration Card:<br><a href="https://hirenrajvir.github.io/capsule-2027/card.html" target="_blank" rel="noopener noreferrer">https://hirenrajvir.github.io/capsule-2027/card.html</a></p>
     <p>© 2026 MIND REPROGRAMMING. All Rights Reserved.</p>
   </div>
 </main>
@@ -107,28 +108,31 @@ function make(W,H,isWall,light){
     var sig=[name,date].filter(Boolean).join("  |  ");
     if(sig){x.font=F(.036);x.fillText(sig,W/2,y+u*.03)}
     x.fillStyle=gold;x.font=F(.03);x.fillText(BRAND,W/2,H*.85);
-    foot(x,c,W,u,gold,[H*.873,H*.894,H*.915],.023);
+    foot(x,c,W,u,gold,[H*.873,H*.894,H*.915,H*.936],.023);
   }else{
     var by=H*.845;
     [[W*.3,"नाम",name],[W*.7,"तारीख़",date]].forEach(function(f){
       x.fillStyle=ink;x.font=F(.032);if(f[2])x.fillText(f[2],f[0],by-u*.012,W*.34);
       x.strokeStyle=gold;x.lineWidth=u*.0015;x.beginPath();x.moveTo(f[0]-W*.17,by);x.lineTo(f[0]+W*.17,by);x.stroke();
       x.fillStyle=gold;x.font=F(.024);x.fillText(f[1],f[0],by+u*.038)});
-    x.font=F(.022);x.fillText(BRAND,W/2,H-u*.135);
-    foot(x,c,W,u,gold,[H-u*.11,H-u*.087,H-u*.064],.0165);
+    x.font=F(.022);x.fillText(BRAND,W/2,H-u*.15);
+    foot(x,c,W,u,gold,[H-u*.127,H-u*.106,H-u*.085,H-u*.064],.0165);
   }
   return c;
 }
 function foot(x,c,W,u,gold,ys,k){
-  var who="HR | Creator  •  ",url="https://youtube.com/@mindreprograming5";
   x.font=Math.round(u*k)+"px Tiro, serif";x.fillStyle=gold;
   x.textAlign="center";x.fillText("Guided Meditation • Self Transformation • Personal Growth",W/2,ys[0]);
-  var a=x.measureText(who).width,b=x.measureText(url).width,l=(W-a-b)/2;
-  x.textAlign="left";x.fillText(who,l,ys[1]);x.fillText(url,l+a,ys[1]);x.fillRect(l+a,ys[1]+u*.004,b,Math.max(1,u*.001));
-  c.link=[l+a,ys[1]-u*k,l+a+b,ys[1]+u*.006];
-  x.textAlign="center";x.fillText("© 2026 MIND REPROGRAMMING. All Rights Reserved.",W/2,ys[2]);
+  c.links=[];
+  [["HR | Creator  •  ","https://youtube.com/@mindreprograming5",ys[1]],["2027 Declaration Card: ","https://hirenrajvir.github.io/capsule-2027/card.html",ys[2]]].forEach(function(q){
+    x.textAlign="left";
+    var a=x.measureText(q[0]).width,b=x.measureText(q[1]).width,l=(W-a-b)/2,y=q[2];
+    x.fillText(q[0],l,y);x.fillText(q[1],l+a,y);x.fillRect(l+a,y+u*.004,b,Math.max(1,u*.001));
+    c.links.push({u:q[1],r:[l+a,y-u*k,l+a+b,y+u*.006]});
+  });
+  x.textAlign="center";x.fillText("© 2026 MIND REPROGRAMMING. All Rights Reserved.",W/2,ys[3]);
 }
-function linkAnnot(c){var r=c.link,k=595.28/c.width;return "/Annots[<</Type/Annot/Subtype/Link/Rect["+[r[0]*k,841.89-r[3]*k,r[2]*k,841.89-r[1]*k].map(function(n){return n.toFixed(2)}).join(" ")+"]/Border[0 0 0]/A<</S/URI/URI(https://youtube.com/@mindreprograming5)>>>>]"}
+function linkAnnot(c){var k=595.28/c.width;return "/Annots["+c.links.map(function(q){var r=q.r;return "<</Type/Annot/Subtype/Link/Rect["+[r[0]*k,841.89-r[3]*k,r[2]*k,841.89-r[1]*k].map(function(n){return n.toFixed(2)}).join(" ")+"]/Border[0 0 0]/A<</S/URI/URI("+q.u+")>>>>"}).join("")+"]"}
 function bytes(url){var s=atob(url.split(",")[1]),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
 function save(b,n){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},30000);$("msg").textContent=n+" डाउनलोड शुरू हुआ।"}
 function makePdf(c){
