@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>2027 Future Self Time Capsule | Hiren Rajvir</title>
+<title>2027 Future Self Time Capsule | MIND REPROGRAMMING</title>
 <style>
 :root{--night:#0D0620;--purple:#2E0F5A;--gold:#D4AF37;--ivory:#F7F0DC;--mute:#C9BBE0;color-scheme:dark}
 *{box-sizing:border-box}
@@ -42,6 +42,10 @@ footer{text-align:center;padding-top:24px;padding-bottom:40px}
   body>#printArea{display:block!important}
   #printArea img{display:block;width:100%;max-height:296mm;object-fit:contain}
 }
+.brandfoot{margin-top:18px;padding-top:14px;border-top:1px solid rgba(212,175,55,.45);text-align:center;font-size:13px;line-height:1.7;color:#C9BBE0}
+.brandfoot p{margin:3px 0}
+.brandfoot strong{color:#D4AF37;letter-spacing:.08em;font-size:14px}
+.brandfoot a{color:#D4AF37;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -98,7 +102,13 @@ footer{text-align:center;padding-top:24px;padding-bottom:40px}
 </main>
 
 <footer class="mute">
-  <p>MIND REPROGRAMMING</p>
+  <div class="brandfoot">
+    <p><strong>MIND REPROGRAMMING</strong></p>
+    <p>Guided Meditation • Self Transformation • Personal Growth</p>
+    <p>HR | Creator</p>
+    <p><a href="https://youtube.com/@mindreprograming5" target="_blank" rel="noopener noreferrer">https://youtube.com/@mindreprograming5</a></p>
+    <p>© 2026 MIND REPROGRAMMING. All Rights Reserved.</p>
+  </div>
   <p>यह आत्म-चिंतन का एक माध्यम है। आपके भविष्य के परिणाम आपके निर्णयों और कार्यों पर निर्भर करते हैं।</p>
 </footer>
 <div id="printArea"><img id="printImg" alt=""></div>
@@ -157,7 +167,7 @@ function draw(){
   x.bezierCurveTo(520,228,720,288,860,258);x.stroke();
 
   var keys=Object.keys(titles).filter(function(k){return d[k]});
-  var size=34, blocks, total, room=1340;
+  var size=34, blocks, total, room=1150;
   do{
     total=0;x.font=size+"px "+FONT;
     blocks=keys.map(function(k){var l=wrap(x,d[k],W-240);total+=l.length*size*1.55+size*2.9;return{k:k,l:l}});
@@ -174,9 +184,15 @@ function draw(){
   });
   x.restore();
   x.textAlign="center";x.fillStyle="#2E0F5A";x.font="600 30px "+FONT;
-  x.fillText("31 दिसंबर 2027 को खोलें",W/2,1638);
+  x.fillText("31 दिसंबर 2027 को खोलें",W/2,1525);
   x.font="24px "+FONT;x.fillStyle="#5B4880";
-  x.fillText("MIND REPROGRAMMING",W/2,1678);
+  x.fillText("MIND REPROGRAMMING",W/2,1574);
+  x.font="20px "+FONT;x.fillText("Guided Meditation • Self Transformation • Personal Growth",W/2,1606);
+  var who="HR | Creator  •  ", url="https://youtube.com/@mindreprograming5";
+  x.textAlign="left";var a=x.measureText(who).width,b=x.measureText(url).width,l=(W-a-b)/2;
+  x.fillText(who,l,1638);x.fillStyle="#2E0F5A";x.fillText(url,l+a,1638);x.fillRect(l+a,1643,b,1.5);
+  c.link=[l+a,1618,l+a+b,1646];
+  x.textAlign="center";x.fillStyle="#5B4880";x.font="19px "+FONT;x.fillText("© 2026 MIND REPROGRAMMING. All Rights Reserved.",W/2,1672);
   return c;
 }
 function save(blob,name){
@@ -186,6 +202,7 @@ function save(blob,name){
   say(name+" डाउनलोड शुरू हुआ। Downloads folder में देखिए।");
 }
 function bytes(url){var s=atob(url.split(",")[1]),a=new Uint8Array(s.length),i;for(i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+function linkAnnot(c){var r=c.link,k=595.28/c.width;return "/Annots[<</Type/Annot/Subtype/Link/Rect["+[r[0]*k,841.89-r[3]*k,r[2]*k,841.89-r[1]*k].map(function(n){return n.toFixed(2)}).join(" ")+"]/Border[0 0 0]/A<</S/URI/URI(https://youtube.com/@mindreprograming5)>>>>]"}
 function makePdf(c){
   var img=bytes(c.toDataURL("image/jpeg",0.93)),enc=new TextEncoder(),parts=[],len=0,off=[];
   function add(p){if(typeof p==="string")p=enc.encode(p);parts.push(p);len+=p.length}
@@ -194,7 +211,7 @@ function makePdf(c){
   add("%PDF-1.4\n");
   obj(1,function(){add("<</Type/Catalog/Pages 2 0 R>>")});
   obj(2,function(){add("<</Type/Pages/Kids[3 0 R]/Count 1>>")});
-  obj(3,function(){add("<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>")});
+  obj(3,function(){add("<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R"+linkAnnot(c)+">>")});
   obj(4,function(){add("<</Type/XObject/Subtype/Image/Width "+c.width+"/Height "+c.height+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length "+img.length+">>\nstream\n");add(img);add("\nendstream")});
   obj(5,function(){add("<</Length "+content.length+">>\nstream\n"+content+"\nendstream")});
   var start=len,i;add("xref\n0 6\n0000000000 65535 f \n");
